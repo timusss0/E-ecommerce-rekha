@@ -7,7 +7,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use(express.static("public"));
+app.use(express.static(path.join(__dirname, "public")));
 
 let products = [{
         id: 1,
@@ -105,8 +105,12 @@ app.delete("/api/orders", (req, res) => {
 
 const PORT = 3200;
 
-app.listen(PORT, () => {
-    console.log(
-        `Server running on http://localhost:${PORT}`
-    );
-});
+// 3. Modifikasi bagian app.listen agar tidak mengganggu sistem serverless Vercel
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
+}
+
+// 4. WAJIB: Export module app di bagian paling bawah
+module.exports = app;
