@@ -1,0 +1,18 @@
+{
+    "name": "qa-ecommerce",
+    "version": "1.0.0",
+    "description": "Simple Ecommerce for QA Testing",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js"
+    },
+    "dependencies": {
+        "cors": "^2.8.6",
+        "experss": "^0.0.1-security",
+        "express": "^4.22.2"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC"
+}
